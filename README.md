@@ -14,7 +14,7 @@
 | **ML Models** | 4 classifiers (Logistic Regression, Random Forest, XGBoost, CatBoost) |
 | **Dashboards** | Tableau + Power BI *(In Progress)* |
 | **Database** | SQLite (structured relational storage) |
-| **Language** | Python 100% |
+| **Languages** | Python, SQL |
 
 ---
 
