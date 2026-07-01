@@ -1,119 +1,155 @@
-🏥 Healthcare Claims & Billing Analytics
+# 🏥 Healthcare Claims & Billing Analytics Pipeline
 
-An end-to-end data analytics pipeline for healthcare claims processing — covering ETL, SQL business analytics, and machine learning fraud detection using real-world inspired data.
+> **End-to-end data engineering and analytics project** — ingesting raw healthcare claims, building a structured database, running SQL business intelligence queries, and deploying 4 machine learning models for fraud detection.
 
+---
 
-📌 Project Overview
+## 📊 Project Summary
 
-This project simulates a production-grade healthcare data pipeline that ingests raw claims data, transforms it into a structured database, runs SQL-based business analytics, and applies multiple ML models to detect fraudulent claims.
+| Attribute | Details |
+|-----------|---------|
+| **Domain** | Healthcare / Insurance |
+| **Data Size** | Claims-level transactional data |
+| **Pipeline Stages** | Extract → Transform → Load → Analyze → Model |
+| **ML Models** | 4 classifiers (Logistic Regression, Random Forest, XGBoost, CatBoost) |
+| **Dashboards** | Tableau + Power BI *(In Progress)* |
+| **Database** | SQLite (structured relational storage) |
+| **Language** | Python 100% |
 
-LayerTools UsedETL / Data ProcessingPython, PandasDatabaseSQLiteSQL AnalyticsSQLite SQLMachine LearningScikit-learn, CatBoost, XGBoostVisualizationTableau, Power BI (coming soon)
+---
 
+## 🎯 Business Problem
 
-📁 Project Structure
+Healthcare fraud costs the U.S. billions of dollars annually. This project simulates a **real-world claims analytics pipeline** used by insurance companies and healthcare payers to:
 
+- Monitor claim volumes, denial rates, and reimbursement trends
+- Identify patterns in provider billing behavior
+- Flag potentially **fraudulent claims** using machine learning before payment is processed
+
+---
+
+## 🗂️ Project Architecture
+
+```
 healthcare-claims-analytics/
 │
-├── data/                   # Raw and processed datasets
-├── database/               # SQLite database files
-├── etl/                    # ETL pipeline scripts (extract, transform, load)
-├── sql/                    # SQL queries for business analytics
-├── ml/                     # Machine learning models for fraud detection
-├── catboost_info/          # CatBoost training metadata
+├── data/                   # Raw CSV claims data + processed outputs
+├── etl/                    # Python ETL pipeline (extract, transform, load)
+├── database/               # SQLite database with structured claims tables
+├── sql/                    # Business intelligence SQL queries
+├── ml/                     # Machine learning fraud detection models
+├── catboost_info/          # CatBoost training logs and metadata
 └── README.md
+```
 
+---
 
-⚙️ ETL Pipeline
+## ⚙️ ETL Pipeline — `etl/`
 
-The ETL module handles:
+Built a fully automated Python pipeline that processes raw healthcare claims data end-to-end:
 
+| Stage | Description |
+|-------|-------------|
+| **Extract** | Load raw claims CSV files into Pandas DataFrames |
+| **Transform** | Handle null values, standardize date formats, encode categorical variables, engineer features |
+| **Load** | Insert clean, structured records into SQLite relational database |
 
-Extraction — Loading raw healthcare claims CSV data
-Transformation — Cleaning nulls, standardizing date formats, encoding categorical fields
-Loading — Inserting structured records into a SQLite database
+---
 
+## 🔍 SQL Business Intelligence — `sql/`
 
+Wrote **business-ready SQL queries** to answer key healthcare analytics questions:
 
-🔍 SQL Business Analytics
+- 📌 Total claims count and reimbursement amounts **by provider**
+- ⏱️ Average claim **processing time** by diagnosis category
+- ❌ Claims **denial rate** by insurance plan
+- 💊 Top procedures by **cost and frequency**
+- 📈 **Month-over-month** claim volume trends
+- 🔍 Provider-level **outlier detection** for billing anomalies
 
-Key analytical queries include:
+---
 
+## 🤖 ML Fraud Detection — `ml/`
 
-Total claims and reimbursement amounts by provider
-Average claim processing time by diagnosis category
-Claims denial rate by insurance plan
-Top procedures by cost and frequency
-Month-over-month claim volume trends
+Trained and evaluated **4 classification models** to flag potentially fraudulent claims:
 
+| Model | Type | Strength |
+|-------|------|----------|
+| **Logistic Regression** | Linear | Fast baseline, interpretable |
+| **Random Forest** | Ensemble | Handles non-linearity, robust |
+| **XGBoost** | Gradient Boosting | High accuracy on tabular data |
+| **CatBoost** | Gradient Boosting | Best for categorical-heavy features |
 
+### Target Variable
+- `is_fraud` → Binary classification: **0** (Legitimate) / **1** (Fraudulent)
 
-🤖 ML Fraud Detection Models
+### Key Features Used
+| Feature | Description |
+|---------|-------------|
+| `claim_amount` | Total billed amount |
+| `provider_type` | Specialty/category of provider |
+| `diagnosis_code_category` | ICD code grouping |
+| `num_procedures` | Number of procedures per claim |
+| `patient_age_group` | Age bracket of patient |
+| `days_to_submit` | Days between service date and claim submission |
 
-Four classification models were trained and evaluated to flag potentially fraudulent claims:
+---
 
-ModelDescriptionLogistic RegressionBaseline linear classifierRandom ForestEnsemble tree-based modelXGBoostGradient boosting for structured dataCatBoostHandles categorical features natively
+## 📊 Dashboards
 
-Target variable: Fraudulent claim (binary: 0 / 1)
+| Tool | Focus | Status |
+|------|-------|--------|
+| **Tableau** | Claims volume, denial trends, provider analysis | 🔄 In Progress |
+| **Power BI** | Fraud detection KPIs, reimbursement overview | 🔄 In Progress |
 
-Key features used:
+---
 
+## 🚀 How to Run
 
-Claim amount
-Provider type
-Diagnosis code category
-Number of procedures
-Patient age group
-Days between service and claim submission
-
-
-
-📊 Dashboards
-
-ToolStatusTableau🔄 In ProgressPower BI🔄 In Progress
-
-
-🚀 How to Run
-
-1. Clone the Repository
-
-bashgit clone https://github.com/sreemanju03/healthcare-claims-analytics.git
+### 1. Clone the Repository
+```bash
+git clone https://github.com/sreemanju03/healthcare-claims-analytics.git
 cd healthcare-claims-analytics
+```
 
-2. Install Dependencies
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-bashpip install -r requirements.txt
+### 3. Run ETL Pipeline
+```bash
+python etl/etl_pipeline.py
+```
 
-3. Run ETL Pipeline
+### 4. Run Fraud Detection Models
+```bash
+python ml/fraud_detection.py
+```
 
-bashpython etl/etl_pipeline.py
+---
 
-4. Run ML Models
+## 🛠️ Tech Stack
 
-bashpython ml/fraud_detection.py
+| Category | Tools |
+|----------|-------|
+| **Language** | Python |
+| **Data Processing** | Pandas, NumPy |
+| **Database** | SQLite |
+| **Machine Learning** | Scikit-learn, XGBoost, CatBoost |
+| **Visualization** | Tableau, Power BI |
+| **Version Control** | Git, GitHub |
 
+---
 
-🛠️ Technologies
+## 👩‍💻 Author
 
+**Sree Manju Gurram**  
+Data Analyst | MS Engineering — Oklahoma Christian University  
+🔗 [LinkedIn](https://linkedin.com/in/sreemanju-023233405) &nbsp;|&nbsp; [GitHub](https://github.com/sreemanju03)
 
-Python — ETL, data processing, ML modeling
-SQLite — Relational database storage
-Scikit-learn — Logistic Regression, Random Forest
-XGBoost — Gradient boosting classifier
-CatBoost — Categorical feature-native boosting
-Tableau — Dashboard visualization (in progress)
-Power BI — Dashboard visualization (in progress)
+---
 
+## 📄 License
 
-
-👩‍💻 Author
-
-Sree Manju Gurram
-
-Data Analyst | MS Engineering — Oklahoma Christian University
-
-🔗 LinkedIn • GitHub
-
-
-📄 License
-
-This project is for portfolio and educational purposes.
+This project is built for portfolio and educational purposes.
